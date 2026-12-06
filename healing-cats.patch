@@ -1,0 +1,1392 @@
+diff --git a/src/app.config.ts b/src/app.config.ts
+--- a/src/app.config.ts
++++ b/src/app.config.ts
+@@ -1,12 +1,13 @@
+ export default defineAppConfig({
+   pages: [
++    'pages/healing/index',
+     'pages/index/index'
+   ],
+   window: {
+     backgroundTextStyle: 'light',
+     navigationStyle: 'custom',
+-    navigationBarBackgroundColor: '#ffffff',
+-    navigationBarTitleText: '兴趣卡落地页',
++    navigationBarBackgroundColor: '#fbf3e6',
++    navigationBarTitleText: '把你家小猫，放进治愈世界',
+     navigationBarTextStyle: 'black',
+   },
+ })
+diff --git a/opencard/src/app.config.ts b/opencard/src/app.config.ts
+--- a/opencard/src/app.config.ts
++++ b/opencard/src/app.config.ts
+@@ -1,14 +1,14 @@
+ /// <reference types="@open-dy/vibecoding-sdk-opencard/types/opencard" />
+ 
+ export default defineAppConfig({
+   renderType: 'lynx',
+-  pages: ['pages/index/index'],
++  pages: ['pages/card/index'],
+   window: {
+     backgroundTextStyle: 'light',
+     navigationBarBackgroundColor: '#ffffff',
+-    navigationBarTitleText: '首页',
++    navigationBarTitleText: '把你家小猫，放进治愈世界',
+     navigationBarTextStyle: 'black',
+   },
+   compileType: 'card',
+   cardRenderType: 'webview',
+ });
+diff --git a/src/constants/healing-cats.ts b/src/constants/healing-cats.ts
+new file mode 100644
+--- /dev/null
++++ b/src/constants/healing-cats.ts
+@@ -0,0 +1,120 @@
++/**
++ * 治愈猫咪世界 · 文案与配色单一事实源。
++ * 类型由用户选择的心情决定，不做任何识图判断。
++ */
++
++export type MoodId = 'warm' | 'soft' | 'quiet' | 'lively'
++
++export interface HealingPalette {
++  base: string
++  deep: string
++  ink: string
++  soft: string
++  chip: string
++}
++
++export interface HealingType {
++  id: MoodId
++  mood: string
++  typeName: string
++  catName: string
++  catKind: string
++  scene: string
++  sceneLine: string
++  line: string
++  palette: HealingPalette
++}
++
++export const BRAND = {
++  account: '远方柴柴',
++  awemeId: '30817243075',
++  slogan: '每天一只治愈小猫，一处温柔风景',
++  posterFooter: '远方柴柴 · 每天一只治愈小猫',
++  followLine: '每天一只治愈小猫，关注远方柴柴，明天还有新的。',
++  paper: '#fbf3e6',
++  cream: '#fdf8f0',
++  gold: '#d9a441',
++  ink: '#4a3b2a',
++  inkSoft: '#8c7a63',
++}
++
++export const HEALING_TYPES: HealingType[] = [
++  {
++    id: 'warm',
++    mood: '累了，想找地方充电',
++    typeName: '暖阳型',
++    catName: '年糕',
++    catKind: '小橘猫',
++    scene: '暖阳草坡',
++    sceneLine: '午后三点，草坡上只剩阳光和一只不想动的小橘猫。',
++    line: '累了就靠一会儿，剩下的明天再说。',
++    palette: { base: '#fbf1dd', deep: '#f0c98a', ink: '#5a4428', soft: '#fdf8ee', chip: '#f6e3c1' },
++  },
++  {
++    id: 'soft',
++    mood: '心里软软的，想被治愈',
++    typeName: '软乎型',
++    catName: '团子',
++    catKind: '白猫',
++    scene: '奶油云朵',
++    sceneLine: '云很低，白猫窝成一团，像刚出炉的点心。',
++    line: '今天的烦恼，先交给这团软乎乎。',
++    palette: { base: '#fdf6ef', deep: '#f4d9cf', ink: '#5c4639', soft: '#fffaf5', chip: '#f8e6de' },
++  },
++  {
++    id: 'quiet',
++    mood: '想一个人静静',
++    typeName: '安静型',
++    catName: '雾雾',
++    catKind: '灰猫',
++    scene: '雾色窗边',
++    sceneLine: '窗外有雾，灰猫坐在窗台，陪你一起不说话。',
++    line: '不说话也行，我陪你坐一会儿。',
++    palette: { base: '#f3f1ea', deep: '#cfcec4', ink: '#4b4a44', soft: '#faf9f5', chip: '#e4e3db' },
++  },
++  {
++    id: 'lively',
++    mood: '浑身有劲，想出去疯一下',
++    typeName: '活力型',
++    catName: '芝麻',
++    catKind: '狸花猫',
++    scene: '金色原野',
++    sceneLine: '风把草吹成波浪，狸花猫已经冲出去三十米了。',
++    line: '先伸个懒腰，再去追那只蝴蝶。',
++    palette: { base: '#f8f0dc', deep: '#e3c07a', ink: '#50401f', soft: '#fdf9ee', chip: '#f1dfb6' },
++  },
++]
++
++export interface CatSkin {
++  fur: string
++  stripe: string
++  ink: string
++  nose: string
++  blush: string
++  stripes: boolean
++}
++
++export const CAT_SKINS: Record<MoodId, CatSkin> = {
++  warm: { fur: '#f0b86e', stripe: '#dfa055', ink: '#4a3b2a', nose: '#e8907f', blush: '#f6c3ac', stripes: true },
++  soft: { fur: '#fdfaf4', stripe: '#f0e4d6', ink: '#5c4639', nose: '#efa28f', blush: '#f8d3c6', stripes: false },
++  quiet: { fur: '#c9c7bd', stripe: '#b2b0a6', ink: '#4b4a44', nose: '#d99a8b', blush: '#e2cec6', stripes: false },
++  lively: { fur: '#cbae7d', stripe: '#8d7449', ink: '#50401f', nose: '#e0917c', blush: '#edc9ad', stripes: true },
++}
++
++export function getHealingType(id: MoodId): HealingType {
++  const found = HEALING_TYPES.find((item) => item.id === id)
++  return found || HEALING_TYPES[0]
++}
++
++export function buildArchiveLine(catName: string, type: HealingType): string {
++  return `今天陪你的，是${catName}（${type.typeName}）。${type.line}`
++}
+diff --git a/src/components/cat-figure/index.css b/src/components/cat-figure/index.css
+new file mode 100644
+--- /dev/null
++++ b/src/components/cat-figure/index.css
+@@ -0,0 +1,96 @@
++/* 四只原住民猫：纯 View + CSS 造型，无外部图片、无 SVG、无网络请求 */
++.cat {
++  position: relative;
++  width: 6.5rem;
++  height: 6.5rem;
++  flex-shrink: 0;
++}
++
++.cat-sm { transform: scale(0.62); }
++.cat-md { transform: scale(1); }
++.cat-lg { transform: scale(1.35); }
++
++.cat-head {
++  position: absolute;
++  left: 0.9rem;
++  top: 1.1rem;
++  width: 4.7rem;
++  height: 4.1rem;
++  border-radius: 48% 48% 45% 45%;
++  overflow: hidden;
++}
++
++.cat-ear {
++  position: absolute;
++  top: 0.35rem;
++  width: 1.5rem;
++  height: 1.5rem;
++  border-radius: 46% 8% 46% 46%;
++}
++
++.cat-ear-l { left: 1.1rem; transform: rotate(-16deg); }
++.cat-ear-r { right: 1.1rem; transform: rotate(74deg); }
++
++.cat-stripe {
++  position: absolute;
++  width: 1.5rem;
++  height: 0.28rem;
++  border-radius: 0.2rem;
++  opacity: 0.75;
++}
++
++.cat-stripe-1 { left: 1.6rem; top: 0.45rem; }
++.cat-stripe-2 { left: 1.9rem; top: 1rem; width: 0.9rem; }
++
++.cat-eye {
++  position: absolute;
++  top: 2rem;
++  width: 0.42rem;
++  height: 0.5rem;
++  border-radius: 50%;
++}
++
++.cat-eye-l { left: 1.3rem; }
++.cat-eye-r { right: 1.3rem; }
++
++.cat-nose {
++  position: absolute;
++  left: 2.1rem;
++  top: 2.6rem;
++  width: 0.5rem;
++  height: 0.36rem;
++  border-radius: 50% 50% 60% 60%;
++}
++
++.cat-blush {
++  position: absolute;
++  top: 2.5rem;
++  width: 0.75rem;
++  height: 0.45rem;
++  border-radius: 50%;
++  opacity: 0.8;
++}
++
++.cat-blush-l { left: 0.5rem; }
++.cat-blush-r { right: 0.5rem; }
++
++.cat-body {
++  position: absolute;
++  left: 1.45rem;
++  top: 4.5rem;
++  width: 3.6rem;
++  height: 2rem;
++  border-radius: 50% 50% 38% 38%;
++}
++
++.cat-tail {
++  position: absolute;
++  right: 0.5rem;
++  top: 4.9rem;
++  width: 1.9rem;
++  height: 0.62rem;
++  border-radius: 0.4rem;
++  transform: rotate(-12deg);
++}
++
++.cat-breathe {
++  animation: cat-breathe 4.2s ease-in-out infinite;
++}
++
++@keyframes cat-breathe {
++  0%, 100% { transform: translateY(0); }
++  50% { transform: translateY(-0.16rem); }
++}
+diff --git a/src/components/cat-figure/index.tsx b/src/components/cat-figure/index.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/components/cat-figure/index.tsx
+@@ -0,0 +1,46 @@
++import { View } from '@tarojs/components'
++import { CAT_SKINS, type MoodId } from '@/constants/healing-cats'
++import './index.css'
++
++interface CatFigureProps {
++  mood: MoodId
++  size?: 'sm' | 'md' | 'lg'
++  breathe?: boolean
++}
++
++export function CatFigure({ mood, size = 'md', breathe = false }: CatFigureProps) {
++  const skin = CAT_SKINS[mood]
++  const rootClass = ['cat', `cat-${size}`, breathe ? 'cat-breathe' : ''].join(' ').trim()
++
++  return (
++    <View className={rootClass}>
++      <View className="cat-ear cat-ear-l" style={{ background: skin.fur }} />
++      <View className="cat-ear cat-ear-r" style={{ background: skin.fur }} />
++      <View className="cat-body" style={{ background: skin.fur }} />
++      <View className="cat-tail" style={{ background: skin.fur }} />
++      <View className="cat-head" style={{ background: skin.fur }}>
++        {skin.stripes ? (
++          <View className="cat-stripe cat-stripe-1" style={{ background: skin.stripe }} />
++        ) : null}
++        {skin.stripes ? (
++          <View className="cat-stripe cat-stripe-2" style={{ background: skin.stripe }} />
++        ) : null}
++        <View className="cat-blush cat-blush-l" style={{ background: skin.blush }} />
++        <View className="cat-blush cat-blush-r" style={{ background: skin.blush }} />
++        <View className="cat-eye cat-eye-l" style={{ background: skin.ink }} />
++        <View className="cat-eye cat-eye-r" style={{ background: skin.ink }} />
++        <View className="cat-nose" style={{ background: skin.nose }} />
++      </View>
++    </View>
++  )
++}
++
++export default CatFigure
+diff --git a/src/utils/cat-wall.ts b/src/utils/cat-wall.ts
+new file mode 100644
+--- /dev/null
++++ b/src/utils/cat-wall.ts
+@@ -0,0 +1,74 @@
++/**
++ * 我的猫咪墙：只存在本机，只有用户点「保存到猫咪墙」才写入。
++ * 不收集、不上传、不同步到任何服务器。上限 12 只，超出丢最早的一只。
++ */
++import Taro from '@tarojs/taro'
++import type { MoodId } from '@/constants/healing-cats'
++
++const WALL_KEY = 'yf_healing_cat_wall_v1'
++const WALL_LIMIT = 12
++
++export interface WallCat {
++  id: string
++  name: string
++  mood: MoodId
++  photoPath: string
++  createdAt: number
++}
++
++type SyncStorage = {
++  getStorageSync: (key: string) => unknown
++  setStorageSync: (key: string, value: unknown) => void
++  removeStorageSync: (key: string) => void
++}
++
++const storage = Taro as unknown as SyncStorage
++
++export function readWall(): WallCat[] {
++  try {
++    const raw = storage.getStorageSync(WALL_KEY)
++    if (!raw) return []
++    const list = typeof raw === 'string' ? JSON.parse(raw) : raw
++    if (!Array.isArray(list)) return []
++    return list.filter((item) => item && typeof item.id === 'string') as WallCat[]
++  } catch {
++    return []
++  }
++}
++
++export function appendToWall(cat: Omit<WallCat, 'id' | 'createdAt'>): WallCat[] {
++  const next = readWall()
++  next.push({
++    ...cat,
++    id: `cat_${Date.now()}_${next.length}`,
++    createdAt: Date.now(),
++  })
++  const trimmed = next.slice(Math.max(0, next.length - WALL_LIMIT))
++  try {
++    storage.setStorageSync(WALL_KEY, JSON.stringify(trimmed))
++  } catch {
++    // 本机存储不可用时静默降级，不影响主流程
++  }
++  return trimmed
++}
++
++export function clearWall(): WallCat[] {
++  try {
++    storage.removeStorageSync(WALL_KEY)
++  } catch {
++    // 忽略
++  }
++  return []
++}
++
++export const WALL_MAX = WALL_LIMIT
+diff --git a/src/utils/poster.ts b/src/utils/poster.ts
+new file mode 100644
+--- /dev/null
++++ b/src/utils/poster.ts
+@@ -0,0 +1,232 @@
++/**
++ * 9:16 治愈档案海报（1080x1920），Canvas V2 本机绘制。
++ * 用户照片只在本次绘制里读取，不上传、不外发。
++ */
++import Taro from '@tarojs/taro'
++import { BRAND, CAT_SKINS, type HealingType, type MoodId } from '@/constants/healing-cats'
++
++const W = 1080
++const H = 1920
++
++type Ctx = CanvasRenderingContext2D
++
++type CanvasImage = {
++  src: string
++  width: number
++  height: number
++  onload: (() => void) | null
++  onerror: ((err?: unknown) => void) | null
++}
++
++type CanvasNode = {
++  width: number
++  height: number
++  getContext: (type: '2d') => Ctx
++  createImage: () => CanvasImage
++  toDataURL: (type?: string) => string
++}
++
++export interface PosterInput {
++  canvasId: string
++  catName: string
++  type: HealingType
++  photoPath?: string
++  residentMood: MoodId
++}
++
++function getCanvasNode(canvasId: string): Promise<CanvasNode> {
++  return new Promise((resolve, reject) => {
++    const query = (Taro as unknown as { createSelectorQuery: () => any }).createSelectorQuery()
++    query
++      .select(`#${canvasId}`)
++      .fields({ node: true, size: true })
++      .exec((res: any[]) => {
++        const node = res && res[0] && res[0].node
++        if (!node) {
++          reject(new Error('canvas node not ready'))
++          return
++        }
++        resolve(node as CanvasNode)
++      })
++  })
++}
++
++function loadImage(node: CanvasNode, src: string): Promise<CanvasImage> {
++  return new Promise((resolve, reject) => {
++    const img = node.createImage()
++    img.onload = () => resolve(img)
++    img.onerror = (err) => reject(err || new Error('image decode failed'))
++    img.src = src
++  })
++}
++
++function roundRect(ctx: Ctx, x: number, y: number, w: number, h: number, r: number) {
++  ctx.beginPath()
++  ctx.moveTo(x + r, y)
++  ctx.lineTo(x + w - r, y)
++  ctx.quadraticCurveTo(x + w, y, x + w, y + r)
++  ctx.lineTo(x + w, y + h - r)
++  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h)
++  ctx.lineTo(x + r, y + h)
++  ctx.quadraticCurveTo(x, y + h, x, y + h - r)
++  ctx.lineTo(x, y + r)
++  ctx.quadraticCurveTo(x, y, x + r, y)
++  ctx.closePath()
++}
++
++function wrapText(ctx: Ctx, text: string, maxWidth: number): string[] {
++  const lines: string[] = []
++  let current = ''
++  for (const char of text) {
++    const next = current + char
++    if (ctx.measureText(next).width > maxWidth && current) {
++      lines.push(current)
++      current = char
++    } else {
++      current = next
++    }
++  }
++  if (current) lines.push(current)
++  return lines
++}
++
++/** 暖纸底纹：固定种子，保证每次导出一致 */
++function paperGrain(ctx: Ctx, seed: number) {
++  let s = seed
++  const rand = () => {
++    s = (s * 1103515245 + 12345) % 2147483648
++    return s / 2147483648
++  }
++  ctx.save()
++  ctx.globalAlpha = 0.05
++  ctx.fillStyle = BRAND.ink
++  for (let i = 0; i < 380; i += 1) {
++    const x = rand() * W
++    const y = rand() * H
++    const r = rand() * 2.6
++    ctx.beginPath()
++    ctx.arc(x, y, r, 0, Math.PI * 2)
++    ctx.fill()
++  }
++  ctx.restore()
++}
++
++/** 无照片时在海报上画原住民猫，和落地页同一套配色 */
++function drawResidentCat(ctx: Ctx, mood: MoodId, cx: number, cy: number, r: number) {
++  const skin = CAT_SKINS[mood]
++  ctx.save()
++  ctx.fillStyle = skin.fur
++  ctx.beginPath()
++  ctx.moveTo(cx - r * 0.62, cy - r * 0.52)
++  ctx.lineTo(cx - r * 0.2, cy - r * 0.95)
++  ctx.lineTo(cx - r * 0.1, cy - r * 0.42)
++  ctx.closePath()
++  ctx.fill()
++  ctx.beginPath()
++  ctx.moveTo(cx + r * 0.62, cy - r * 0.52)
++  ctx.lineTo(cx + r * 0.2, cy - r * 0.95)
++  ctx.lineTo(cx + r * 0.1, cy - r * 0.42)
++  ctx.closePath()
++  ctx.fill()
++  ctx.beginPath()
++  ctx.ellipse(cx, cy, r * 0.86, r * 0.76, 0, 0, Math.PI * 2)
++  ctx.fill()
++  ctx.fillStyle = skin.blush
++  ctx.beginPath()
++  ctx.ellipse(cx - r * 0.45, cy + r * 0.2, r * 0.17, r * 0.1, 0, 0, Math.PI * 2)
++  ctx.fill()
++  ctx.beginPath()
++  ctx.ellipse(cx + r * 0.45, cy + r * 0.2, r * 0.17, r * 0.1, 0, 0, Math.PI * 2)
++  ctx.fill()
++  ctx.fillStyle = skin.ink
++  ctx.beginPath()
++  ctx.ellipse(cx - r * 0.3, cy - r * 0.02, r * 0.07, r * 0.1, 0, 0, Math.PI * 2)
++  ctx.fill()
++  ctx.beginPath()
++  ctx.ellipse(cx + r * 0.3, cy - r * 0.02, r * 0.07, r * 0.1, 0, 0, Math.PI * 2)
++  ctx.fill()
++  ctx.fillStyle = skin.nose
++  ctx.beginPath()
++  ctx.ellipse(cx, cy + r * 0.2, r * 0.09, r * 0.065, 0, 0, Math.PI * 2)
++  ctx.fill()
++  ctx.restore()
++}
++
++export async function drawPoster(input: PosterInput): Promise<CanvasNode> {
++  const node = await getCanvasNode(input.canvasId)
++  node.width = W
++  node.height = H
++  const ctx = node.getContext('2d')
++  const { palette } = input.type
++
++  ctx.fillStyle = palette.base
++  ctx.fillRect(0, 0, W, H)
++  paperGrain(ctx, 20261206)
++
++  ctx.fillStyle = palette.deep
++  roundRect(ctx, 72, 120, W - 144, 300, 56)
++  ctx.fill()
++
++  ctx.fillStyle = palette.ink
++  ctx.font = '38px sans-serif'
++  ctx.textAlign = 'center'
++  ctx.fillText('治愈猫咪世界 · 今日档案', W / 2, 232)
++  ctx.font = 'bold 64px sans-serif'
++  ctx.fillText(input.type.scene, W / 2, 330)
++
++  const frameX = 130
++  const frameY = 470
++  const frameW = W - 260
++  const frameH = 820
++  ctx.fillStyle = palette.soft
++  roundRect(ctx, frameX, frameY, frameW, frameH, 64)
++  ctx.fill()
++
++  if (input.photoPath) {
++    try {
++      const img = await loadImage(node, input.photoPath)
++      const pad = 28
++      const boxX = frameX + pad
++      const boxY = frameY + pad
++      const boxW = frameW - pad * 2
++      const boxH = frameH - pad * 2
++      const scale = Math.max(boxW / img.width, boxH / img.height)
++      const drawW = img.width * scale
++      const drawH = img.height * scale
++      ctx.save()
++      roundRect(ctx, boxX, boxY, boxW, boxH, 48)
++      ctx.clip()
++      ctx.drawImage(img as unknown as CanvasImageSource, boxX + (boxW - drawW) / 2, boxY + (boxH - drawH) / 2, drawW, drawH)
++      ctx.restore()
++    } catch {
++      drawResidentCat(ctx, input.residentMood, W / 2, frameY + frameH / 2, 260)
++    }
++  } else {
++    drawResidentCat(ctx, input.residentMood, W / 2, frameY + frameH / 2, 260)
++  }
++
++  ctx.textAlign = 'center'
++  ctx.fillStyle = palette.ink
++  ctx.font = 'bold 78px sans-serif'
++  ctx.fillText(input.catName, W / 2, 1420)
++
++  const chipText = input.type.typeName
++  ctx.font = '40px sans-serif'
++  const chipW = ctx.measureText(chipText).width + 72
++  ctx.fillStyle = palette.chip
++  roundRect(ctx, (W - chipW) / 2, 1458, chipW, 76, 38)
++  ctx.fill()
++  ctx.fillStyle = palette.ink
++  ctx.fillText(chipText, W / 2, 1508)
++
++  ctx.font = '44px sans-serif'
++  ctx.fillStyle = BRAND.inkSoft
++  const lines = wrapText(ctx, input.type.line, W - 280)
++  lines.forEach((line, index) => {
++    ctx.fillText(line, W / 2, 1620 + index * 64)
++  })
++
++  ctx.fillStyle = palette.deep
++  ctx.fillRect(W / 2 - 60, 1752, 120, 3)
++  ctx.font = '38px sans-serif'
++  ctx.fillStyle = BRAND.ink
++  ctx.fillText(BRAND.posterFooter, W / 2, 1830)
++
++  return node
++}
++
++export async function savePosterToAlbum(input: PosterInput): Promise<string> {
++  const node = await drawPoster(input)
++  const dataURL = node.toDataURL('image/png')
++  const base64 = dataURL.slice(dataURL.indexOf(',') + 1)
++  const runtime = Taro as unknown as {
++    env?: { USER_DATA_PATH?: string }
++    getFileSystemManager: () => any
++    saveImageToPhotosAlbum: (opts: any) => void
++  }
++  const dir = (runtime.env && runtime.env.USER_DATA_PATH) || 'ttfile://user'
++  const filePath = `${dir}/healing-cat-${Date.now()}.png`
++  const fs = runtime.getFileSystemManager()
++  await new Promise((resolve, reject) => {
++    fs.writeFile({ filePath, data: base64, encoding: 'base64', success: resolve, fail: reject })
++  })
++  await new Promise((resolve, reject) => {
++    runtime.saveImageToPhotosAlbum({ filePath, success: resolve, fail: reject })
++  })
++  return filePath
++}
+diff --git a/src/pages/healing/index.config.ts b/src/pages/healing/index.config.ts
+new file mode 100644
+--- /dev/null
++++ b/src/pages/healing/index.config.ts
+@@ -0,0 +1,5 @@
++export default definePageConfig({
++  navigationStyle: 'custom',
++  navigationBarTitleText: '把你家小猫，放进治愈世界',
++  navigationBarTextStyle: 'black'
++})
+diff --git a/src/pages/healing/index.css b/src/pages/healing/index.css
+new file mode 100644
+--- /dev/null
++++ b/src/pages/healing/index.css
+@@ -0,0 +1,64 @@
++/* 只承接 Tailwind 表达不了的部分：纸纹、入场动效、离屏画布 */
++.healing-page {
++  min-height: 100vh;
++  background-color: #fbf3e6;
++}
++
++.healing-paper {
++  background-image:
++    radial-gradient(rgba(74, 59, 42, 0.05) 1px, transparent 1px),
++    radial-gradient(rgba(74, 59, 42, 0.04) 1px, transparent 1px);
++  background-size: 22px 22px, 34px 34px;
++  background-position: 0 0, 11px 17px;
++}
++
++.healing-card {
++  box-shadow: 0 0.5rem 1.6rem rgba(120, 95, 60, 0.12);
++}
++
++.healing-enter {
++  animation: healing-enter 420ms ease-out both;
++}
++
++@keyframes healing-enter {
++  from { opacity: 0; transform: translateY(0.75rem); }
++  to { opacity: 1; transform: translateY(0); }
++}
++
++.healing-tap {
++  min-height: 3.75rem;
++}
++
++.healing-offscreen {
++  position: fixed;
++  left: -200vw;
++  top: 0;
++  width: 270px;
++  height: 480px;
++  opacity: 0;
++  pointer-events: none;
++}
++
++.healing-photo {
++  width: 100%;
++  height: 100%;
++}
+diff --git a/src/pages/healing/index.tsx b/src/pages/healing/index.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/pages/healing/index.tsx
+@@ -0,0 +1,330 @@
++/**
++ * 兴趣卡落地页：把你家小猫，放进治愈世界
++ * 流程：世界入口 → 照片 → 取名 → 心情 → （无照片时选原住民）→ 治愈档案 → 海报 / 猫咪墙
++ * 隐私：照片只在本次体验里读取，不上传、不收集；猫咪墙只在用户点保存时写本机存储。
++ */
++import { View, Text, Image, Input, Canvas } from '@tarojs/components'
++import Taro, { useLoad } from '@tarojs/taro'
++import { useCallback, useMemo, useState } from 'react'
++import { CatFigure } from '@/components/cat-figure'
++import {
++  BRAND,
++  HEALING_TYPES,
++  buildArchiveLine,
++  getHealingType,
++  type MoodId,
++} from '@/constants/healing-cats'
++import { appendToWall, readWall, WALL_MAX, type WallCat } from '@/utils/cat-wall'
++import { savePosterToAlbum } from '@/utils/poster'
++import './index.css'
++
++type Stage = 'gate' | 'photo' | 'name' | 'mood' | 'resident' | 'result' | 'wall'
++
++const POSTER_CANVAS_ID = 'healingPoster'
++
++function toast(title: string, icon: 'none' | 'success' = 'none') {
++  const runtime = Taro as unknown as { showToast?: (opts: any) => void }
++  if (runtime.showToast) {
++    runtime.showToast({ title, icon, duration: 1800 })
++  }
++}
++
++export default function Healing() {
++  const [stage, setStage] = useState<Stage>('gate')
++  const [photoPath, setPhotoPath] = useState('')
++  const [rawName, setRawName] = useState('')
++  const [moodId, setMoodId] = useState<MoodId | null>(null)
++  const [residentMood, setResidentMood] = useState<MoodId | null>(null)
++  const [noPhotoMode, setNoPhotoMode] = useState(false)
++  const [busy, setBusy] = useState(false)
++  const [wall, setWall] = useState<WallCat[]>([])
++  const [savedToWall, setSavedToWall] = useState(false)
++
++  useLoad(() => {
++    setWall(readWall())
++  })
++
++  const catName = rawName.trim() || '小猫'
++  const type = useMemo(() => (moodId ? getHealingType(moodId) : null), [moodId])
++  const companion: MoodId = residentMood || moodId || 'warm'
++
++  const pickPhoto = useCallback(() => {
++    const runtime = Taro as unknown as { chooseImage?: (opts: any) => void }
++    if (!runtime.chooseImage) {
++      setNoPhotoMode(true)
++      setStage('name')
++      return
++    }
++    runtime.chooseImage({
++      count: 1,
++      sourceType: ['album', 'camera'],
++      sizeType: ['compressed'],
++      success: (res: any) => {
++        const path = res && res.tempFilePaths && res.tempFilePaths[0]
++        if (!path) {
++          setNoPhotoMode(true)
++          setStage('name')
++          return
++        }
++        setPhotoPath(path)
++        setNoPhotoMode(false)
++      },
++      fail: () => {
++        setNoPhotoMode(true)
++        setStage('name')
++      },
++    })
++  }, [])
++
++  const resetAll = useCallback(() => {
++    setPhotoPath('')
++    setRawName('')
++    setMoodId(null)
++    setResidentMood(null)
++    setNoPhotoMode(false)
++    setSavedToWall(false)
++    setStage('gate')
++  }, [])
++
++  const onPickMood = useCallback((id: MoodId) => {
++    setMoodId(id)
++    setSavedToWall(false)
++    setStage(photoPath ? 'result' : 'resident')
++  }, [photoPath])
++
++  const onSavePoster = useCallback(async () => {
++    if (!type || busy) return
++    setBusy(true)
++    try {
++      await savePosterToAlbum({
++        canvasId: POSTER_CANVAS_ID,
++        catName,
++        type,
++        photoPath: photoPath || undefined,
++        residentMood: companion,
++      })
++      toast('海报已存到相册', 'success')
++    } catch {
++      toast('海报没存成功，再试一次')
++    } finally {
++      setBusy(false)
++    }
++  }, [busy, catName, companion, photoPath, type])
++
++  const onSaveToWall = useCallback(() => {
++    if (!moodId || savedToWall) return
++    const next = appendToWall({ name: catName, mood: moodId, photoPath })
++    setWall(next)
++    setSavedToWall(true)
++    toast('已放进你的猫咪墙', 'success')
++  }, [catName, moodId, photoPath, savedToWall])
++
++  const palette = type ? type.palette : { base: '#fbf3e6', deep: '#f0c98a', ink: BRAND.ink, soft: '#fdf8ee', chip: '#f6e3c1' }
++
++  return (
++    <View className="healing-page healing-paper flex flex-col px-6 pb-10 pt-16">
++      {stage === 'gate' ? (
++        <View className="healing-enter flex flex-1 flex-col items-center justify-center text-center">
++          <CatFigure mood="warm" size="lg" breathe />
++          <Text className="mt-10 text-2xl font-bold" style={{ color: BRAND.ink }}>
++            把你家小猫，放进治愈世界
++          </Text>
++          <Text className="mt-3 text-sm" style={{ color: BRAND.inkSoft }}>
++            这里住着四只小猫。带上你家那只，30 秒就能领到它的治愈档案。
++          </Text>
++          <View
++            className="healing-tap healing-card mt-10 flex w-full items-center justify-center rounded-full px-6"
++            style={{ background: BRAND.gold }}
++            onClick={() => setStage('photo')}
++          >
++            <Text className="text-base font-semibold" style={{ color: '#fffdf8' }}>带我家小猫进去</Text>
++          </View>
++          <View
++            className="healing-tap mt-4 flex w-full items-center justify-center rounded-full px-6"
++            style={{ background: '#fdf8f0' }}
++            onClick={() => { setNoPhotoMode(true); setStage('name') }}
++          >
++            <Text className="text-sm" style={{ color: BRAND.inkSoft }}>今天不传照片，先逛逛</Text>
++          </View>
++          <Text className="mt-6 text-xs" style={{ color: BRAND.inkSoft }}>
++            照片只在这次体验里用，不上传、不保存
++          </Text>
++        </View>
++      ) : null}
++
++      {stage === 'photo' ? (
++        <View className="healing-enter flex flex-1 flex-col items-center justify-center text-center">
++          <Text className="text-xl font-bold" style={{ color: BRAND.ink }}>先让它露个脸</Text>
++          <Text className="mt-2 text-sm" style={{ color: BRAND.inkSoft }}>从相册里选一张小猫照片</Text>
++          <View className="healing-card mt-8 h-64 w-64 overflow-hidden rounded-3xl" style={{ background: '#fdf8f0' }}>
++            {photoPath ? (
++              <Image className="healing-photo" src={photoPath} mode="aspectFill" />
++            ) : (
++              <View className="flex h-full w-full items-center justify-center">
++                <CatFigure mood="soft" size="md" />
++              </View>
++            )}
++          </View>
++          {photoPath ? (
++            <View className="mt-8 w-full">
++              <View
++                className="healing-tap flex w-full items-center justify-center rounded-full"
++                style={{ background: BRAND.gold }}
++                onClick={() => setStage('name')}
++              >
++                <Text className="text-base font-semibold" style={{ color: '#fffdf8' }}>就是它</Text>
++              </View>
++              <View className="healing-tap mt-3 flex w-full items-center justify-center" onClick={pickPhoto}>
++                <Text className="text-sm" style={{ color: BRAND.inkSoft }}>这张好像不是小猫，换一张试试</Text>
++              </View>
++            </View>
++          ) : (
++            <View className="mt-8 w-full">
++              <View
++                className="healing-tap flex w-full items-center justify-center rounded-full"
++                style={{ background: BRAND.gold }}
++                onClick={pickPhoto}
++              >
++                <Text className="text-base font-semibold" style={{ color: '#fffdf8' }}>从相册选一张</Text>
++              </View>
++              <View
++                className="healing-tap mt-3 flex w-full items-center justify-center"
++                onClick={() => { setNoPhotoMode(true); setStage('name') }}
++              >
++                <Text className="text-sm" style={{ color: BRAND.inkSoft }}>先不传照片</Text>
++              </View>
++            </View>
++          )}
++        </View>
++      ) : null}
++
++      {stage === 'name' ? (
++        <View className="healing-enter flex flex-1 flex-col items-center justify-center text-center">
++          <Text className="text-xl font-bold" style={{ color: BRAND.ink }}>它叫什么名字</Text>
++          <Text className="mt-2 text-sm" style={{ color: BRAND.inkSoft }}>不填也行，我们就叫它小猫</Text>
++          <View className="healing-card mt-8 w-full rounded-3xl px-6 py-4" style={{ background: '#fdf8f0' }}>
++            <Input
++              className="w-full text-center text-base"
++              value={rawName}
++              maxlength={12}
++              placeholder="输入小猫的名字"
++              onInput={(e) => setRawName(String(e.detail.value || ''))}
++            />
++          </View>
++          <View
++            className="healing-tap mt-8 flex w-full items-center justify-center rounded-full"
++            style={{ background: BRAND.gold }}
++            onClick={() => setStage('mood')}
++          >
++            <Text className="text-base font-semibold" style={{ color: '#fffdf8' }}>下一步</Text>
++          </View>
++        </View>
++      ) : null}
++
++      {stage === 'mood' ? (
++        <View className="healing-enter flex flex-1 flex-col justify-center">
++          <Text className="text-center text-xl font-bold" style={{ color: BRAND.ink }}>今天的你，更像哪一种</Text>
++          <Text className="mt-2 text-center text-sm" style={{ color: BRAND.inkSoft }}>选一个，世界会带你去对应的那片地方</Text>
++          <View className="mt-8">
++            {HEALING_TYPES.map((item) => (
++              <View
++                key={item.id}
++                className="healing-tap healing-card mb-4 flex w-full items-center rounded-3xl px-5"
++                style={{ background: item.palette.soft }}
++                onClick={() => onPickMood(item.id)}
++              >
++                <CatFigure mood={item.id} size="sm" />
++                <View className="ml-3 flex flex-1 flex-col py-4">
++                  <Text className="text-base font-semibold" style={{ color: item.palette.ink }}>{item.mood}</Text>
++                  <Text className="mt-1 text-xs" style={{ color: BRAND.inkSoft }}>{item.scene}</Text>
++                </View>
++              </View>
++            ))}
++          </View>
++        </View>
++      ) : null}
++
++      {stage === 'resident' ? (
++        <View className="healing-enter flex flex-1 flex-col justify-center">
++          <Text className="text-center text-xl font-bold" style={{ color: BRAND.ink }}>
++            没有照片也没关系，{catName}今天由谁来演
++          </Text>
++          <Text className="mt-2 text-center text-sm" style={{ color: BRAND.inkSoft }}>选一只原住民小猫，档案照样给你</Text>
++          <View className="mt-8 flex flex-row flex-wrap justify-between">
++            {HEALING_TYPES.map((item) => (
++              <View
++                key={item.id}
++                className="healing-tap healing-card mb-4 flex w-[47%] flex-col items-center rounded-3xl py-5"
++                style={{ background: item.palette.soft }}
++                onClick={() => { setResidentMood(item.id); setStage('result') }}
++              >
++                <CatFigure mood={item.id} size="sm" />
++                <Text className="mt-3 text-sm font-semibold" style={{ color: item.palette.ink }}>{item.catName}</Text>
++                <Text className="mt-1 text-xs" style={{ color: BRAND.inkSoft }}>{item.catKind}</Text>
++              </View>
++            ))}
++          </View>
++        </View>
++      ) : null}
++
++      {stage === 'result' && type ? (
++        <View className="healing-enter flex flex-1 flex-col">
++          <View className="healing-card rounded-3xl px-5 py-6" style={{ background: type.palette.soft }}>
++            <Text className="text-center text-xs" style={{ color: BRAND.inkSoft }}>{type.scene}</Text>
++            <View className="mt-4 flex flex-row items-center justify-center">
++              <View className="h-28 w-28 overflow-hidden rounded-3xl" style={{ background: type.palette.chip }}>
++                {photoPath ? (
++                  <Image className="healing-photo" src={photoPath} mode="aspectFill" />
++                ) : (
++                  <View className="flex h-full w-full items-center justify-center">
++                    <CatFigure mood={companion} size="sm" />
++                  </View>
++                )}
++              </View>
++              <View className="ml-3">
++                <CatFigure mood={companion} size="sm" breathe />
++              </View>
++            </View>
++            <Text className="mt-5 block text-center text-xl font-bold" style={{ color: type.palette.ink }}>{catName}</Text>
++            <View className="mt-2 flex items-center justify-center">
++              <View className="rounded-full px-4 py-1" style={{ background: type.palette.chip }}>
++                <Text className="text-xs" style={{ color: type.palette.ink }}>{type.typeName} · 陪你的是{type.catName}</Text>
++              </View>
++            </View>
++            <Text className="mt-4 block text-center text-sm" style={{ color: BRAND.inkSoft }}>{type.sceneLine}</Text>
++            <Text className="mt-3 block text-center text-base" style={{ color: type.palette.ink }}>
++              {buildArchiveLine(catName, type)}
++            </Text>
++          </View>
++
++          <View
++            className="healing-tap mt-5 flex w-full items-center justify-center rounded-full"
++            style={{ background: BRAND.gold }}
++            onClick={onSavePoster}
++          >
++            <Text className="text-base font-semibold" style={{ color: '#fffdf8' }}>
++              {busy ? '正在生成海报…' : '生成专属海报'}
++            </Text>
++          </View>
++          <View
++            className="healing-tap mt-3 flex w-full items-center justify-center rounded-full"
++            style={{ background: '#fdf8f0' }}
++            onClick={onSaveToWall}
++          >
++            <Text className="text-sm" style={{ color: BRAND.inkSoft }}>
++              {savedToWall ? '已经在你的猫咪墙里了' : '保存到我的猫咪墙'}
++            </Text>
++          </View>
++          <View className="mt-4 flex flex-row justify-between">
++            <View className="healing-tap flex flex-1 items-center justify-center" onClick={() => setStage('mood')}>
++              <Text className="text-sm" style={{ color: BRAND.inkSoft }}>再选一次心情</Text>
++            </View>
++            <View className="healing-tap flex flex-1 items-center justify-center" onClick={resetAll}>
++              <Text className="text-sm" style={{ color: BRAND.inkSoft }}>换一只猫</Text>
++            </View>
++            <View className="healing-tap flex flex-1 items-center justify-center" onClick={() => setStage('wall')}>
++              <Text className="text-sm" style={{ color: BRAND.inkSoft }}>看猫咪墙</Text>
++            </View>
++          </View>
++          <Text className="mt-6 block text-center text-xs" style={{ color: BRAND.inkSoft }}>{BRAND.followLine}</Text>
++        </View>
++      ) : null}
++
++      {stage === 'wall' ? (
++        <View className="healing-enter flex flex-1 flex-col">
++          <Text className="text-center text-xl font-bold" style={{ color: BRAND.ink }}>我的猫咪墙</Text>
++          <Text className="mt-2 text-center text-xs" style={{ color: BRAND.inkSoft }}>
++            只存在这台手机上，最多 {WALL_MAX} 只
++          </Text>
++          <View className="mt-6 flex flex-row flex-wrap justify-between">
++            {wall.length === 0 ? (
++              <Text className="mt-10 w-full text-center text-sm" style={{ color: BRAND.inkSoft }}>
++                还没有小猫住进来，先去领一张档案吧
++              </Text>
++            ) : null}
++            {wall.map((item) => (
++              <View key={item.id} className="healing-card mb-4 flex w-[30%] flex-col items-center rounded-2xl py-3" style={{ background: '#fdf8f0' }}>
++                <View className="h-16 w-16 overflow-hidden rounded-2xl">
++                  {item.photoPath ? (
++                    <Image className="healing-photo" src={item.photoPath} mode="aspectFill" />
++                  ) : (
++                    <View className="flex h-full w-full items-center justify-center">
++                      <CatFigure mood={item.mood} size="sm" />
++                    </View>
++                  )}
++                </View>
++                <Text className="mt-2 text-xs" style={{ color: BRAND.ink }}>{item.name}</Text>
++                <Text className="text-xs" style={{ color: BRAND.inkSoft }}>{getHealingType(item.mood).typeName}</Text>
++              </View>
++            ))}
++          </View>
++          <View className="healing-tap mt-4 flex w-full items-center justify-center rounded-full" style={{ background: BRAND.gold }} onClick={resetAll}>
++            <Text className="text-base font-semibold" style={{ color: '#fffdf8' }}>再放一只小猫进来</Text>
++          </View>
++        </View>
++      ) : null}
++
++      <Canvas className="healing-offscreen" type="2d" id={POSTER_CANVAS_ID} canvas-id={POSTER_CANVAS_ID} />
++    </View>
++  )
++}
+diff --git a/opencard/src/pages/card/index.config.ts b/opencard/src/pages/card/index.config.ts
+new file mode 100644
+--- /dev/null
++++ b/opencard/src/pages/card/index.config.ts
+@@ -0,0 +1,3 @@
++export default definePageConfig({
++  navigationBarTitleText: '把你家小猫，放进治愈世界',
++});
+diff --git a/opencard/src/pages/card/index.css b/opencard/src/pages/card/index.css
+new file mode 100644
+--- /dev/null
++++ b/opencard/src/pages/card/index.css
+@@ -0,0 +1,118 @@
++/* 卡面：暖纸底 + 奶油 + 柔金。只用 Lynx 稳定支持的 flex / 实色 / 圆角 */
++.face-root {
++  box-sizing: border-box;
++  display: flex;
++  flex-direction: column;
++  width: 100%;
++  height: 100%;
++  padding: 3.4vh 5vw;
++  background-color: #fbf3e6;
++  border-radius: 12px;
++  overflow: hidden;
++}
++
++.face-kicker {
++  color: #8c7a63;
++  font-size: 0.75rem;
++  line-height: 1.1rem;
++}
++
++.face-title {
++  margin-top: 0.5rem;
++  color: #4a3b2a;
++  font-size: 1.35rem;
++  font-weight: 700;
++  line-height: 1.8rem;
++}
++
++.face-sub {
++  margin-top: 0.4rem;
++  color: #8c7a63;
++  font-size: 0.8rem;
++  line-height: 1.2rem;
++}
++
++.face-cats {
++  display: flex;
++  flex-direction: row;
++  align-items: flex-end;
++  justify-content: center;
++  flex-grow: 1;
++  flex-shrink: 1;
++  min-height: 0;
++  margin-top: 1rem;
++}
++
++.face-cat {
++  position: relative;
++  width: 3.1rem;
++  height: 3.1rem;
++  margin: 0 0.3rem;
++}
++
++.face-cat-head {
++  position: absolute;
++  left: 0.3rem;
++  top: 0.6rem;
++  width: 2.5rem;
++  height: 2.2rem;
++  border-radius: 46%;
++}
++
++.face-cat-ear {
++  position: absolute;
++  top: 0.2rem;
++  width: 0.85rem;
++  height: 0.85rem;
++  border-radius: 46% 8% 46% 46%;
++}
++
++.face-cat-ear-l { left: 0.45rem; }
++.face-cat-ear-r { right: 0.45rem; }
++
++.face-cat-eye {
++  position: absolute;
++  top: 1.45rem;
++  width: 0.22rem;
++  height: 0.26rem;
++  border-radius: 50%;
++  background-color: #4a3b2a;
++}
++
++.face-cat-eye-l { left: 1rem; }
++.face-cat-eye-r { right: 1rem; }
++
++.face-cat-name {
++  position: absolute;
++  left: 0;
++  bottom: 0;
++  width: 3.1rem;
++  color: #8c7a63;
++  font-size: 0.62rem;
++  text-align: center;
++}
++
++.face-cta {
++  box-sizing: border-box;
++  display: flex;
++  align-items: center;
++  justify-content: center;
++  width: 100%;
++  min-height: 3.5rem;
++  height: 3.5rem;
++  margin-top: 1rem;
++  background-color: #d9a441;
++  border-radius: 999px;
++  flex-grow: 0;
++  flex-shrink: 0;
++}
++
++.face-cta-text {
++  color: #fffdf8;
++  font-size: 1rem;
++  font-weight: 600;
++  line-height: 1.4rem;
++}
++
++.face-note {
++  margin-top: 0.55rem;
++  color: #a1907a;
++  font-size: 0.62rem;
++  text-align: center;
++}
+diff --git a/opencard/src/pages/card/index.tsx b/opencard/src/pages/card/index.tsx
+new file mode 100644
+--- /dev/null
++++ b/opencard/src/pages/card/index.tsx
+@@ -0,0 +1,118 @@
++/**
++ * 兴趣卡卡面：只有标题 + 开始按钮（心情选择放在落地页）。
++ * CardData 缺失或接口异常时使用内置文案兜底，卡面永远不空白。
++ */
++import { useCallback, useEffect, useRef, useState } from 'react'
++import { View, Text } from '@tarojs/components'
++import { useLoad, useCardTaro } from '@tarojs/taro'
++import {
++  extractOpenCardLoadData,
++  resolveCardData,
++  type CardData,
++  type OpenCardLoadData,
++} from '@/services/card-data'
++import './index.css'
++
++const FALLBACK = {
++  kicker: '远方柴柴 · 治愈猫咪世界',
++  title: '把你家小猫，放进治愈世界',
++  subtitle: '上传一张照片，30 秒领它的治愈档案和专属海报',
++  cta: '开始',
++  note: '照片只在本次体验里用，不上传、不保存',
++}
++
++const RESIDENTS = [
++  { name: '年糕', fur: '#f0b86e' },
++  { name: '团子', fur: '#fdfaf4' },
++  { name: '雾雾', fur: '#c9c7bd' },
++  { name: '芝麻', fur: '#cbae7d' },
++]
++
++export default function CardFace() {
++  const taroRef = useRef<openCardTaro>()
++  const mountedRef = useRef(true)
++  const bootstrappedRef = useRef(false)
++  const loadDataRef = useRef<OpenCardLoadData>()
++  const [cardData, setCardData] = useState<CardData | null>(null)
++  const [pressed, setPressed] = useState(false)
++
++  useEffect(() => {
++    return () => {
++      mountedRef.current = false
++    }
++  }, [])
++
++  const bootstrapCardData = useCallback(async () => {
++    const taro = taroRef.current
++    if (!taro) return
++    const data = await resolveCardData(taro, loadDataRef.current)
++    if (!mountedRef.current) return
++    setCardData(data ?? null)
++  }, [])
++
++  const tryBootstrapCardData = useCallback(() => {
++    if (bootstrappedRef.current || !taroRef.current) return
++    bootstrappedRef.current = true
++    void bootstrapCardData()
++  }, [bootstrapCardData])
++
++  useLoad((...args: unknown[]) => {
++    const [query, data] = args as [Record<string, unknown>?, OpenCardLoadData?]
++    loadDataRef.current = extractOpenCardLoadData(query, data)
++    tryBootstrapCardData()
++  })
++
++  useCardTaro((taro) => {
++    taroRef.current = taro
++    tryBootstrapCardData()
++  })
++
++  const initial = cardData?.views?.initial
++  const title = initial?.title || FALLBACK.title
++  const kicker = initial?.subtitle || FALLBACK.kicker
++  const subtitle = initial?.highlight || FALLBACK.subtitle
++
++  const onStart = useCallback(() => {
++    setPressed(true)
++  }, [])
++
++  return (
++    <View className="face-root">
++      <Text className="face-kicker">{kicker}</Text>
++      <Text className="face-title">{title}</Text>
++      <Text className="face-sub">{subtitle}</Text>
++
++      <View className="face-cats">
++        {RESIDENTS.map((cat) => (
++          <View className="face-cat" key={cat.name}>
++            <View className="face-cat-ear face-cat-ear-l" style={{ backgroundColor: cat.fur }} />
++            <View className="face-cat-ear face-cat-ear-r" style={{ backgroundColor: cat.fur }} />
++            <View className="face-cat-head" style={{ backgroundColor: cat.fur }} />
++            <View className="face-cat-eye face-cat-eye-l" />
++            <View className="face-cat-eye face-cat-eye-r" />
++            <Text className="face-cat-name">{cat.name}</Text>
++          </View>
++        ))}
++      </View>
++
++      <View className="face-cta" onClick={onStart}>
++        <Text className="face-cta-text">{pressed ? '正在打开…' : FALLBACK.cta}</Text>
++      </View>
++      <Text className="face-note">{FALLBACK.note}</Text>
++    </View>
++  )
++}
+diff --git a/DESIGN.md b/DESIGN.md
+new file mode 100644
+--- /dev/null
++++ b/DESIGN.md
+@@ -0,0 +1,74 @@
++# 设计规范：把你家小猫，放进治愈世界
++
++## 定位
++抖音账号「远方柴柴」的轻玩法兴趣卡。卡片目标按优先级排：涨粉 > 收藏/分享 > 停留时长。
++用户的猫是主角，四只原住民猫是配角，整张卡像一本小小的治愈绘本，不是性格测试问卷。
++
++## 色板
++| 名称 | 值 | 用法 |
++| --- | --- | --- |
++| 暖纸 | #fbf3e6 | 页面与卡面底色 |
++| 奶油 | #fdf8f0 | 卡片、输入框、次级按钮 |
++| 柔金 | #d9a441 | 主按钮、强调 |
++| 墨棕 | #4a3b2a | 标题与正文 |
++| 浅墨 | #8c7a63 | 辅助说明 |
++
++四种心情各有一套派生色板，写在 `src/constants/healing-cats.ts`，档案页与海报共用同一套值。
++
++## 禁用
++紫蓝渐变、玻璃拟态、霓虹、emoji 图标堆砌、模板化 AI 排版、二维码、站外链接、外部图片。
++
++## 插画
++四只原住民猫用 View + CSS 造型实现（`src/components/cat-figure`），卡面用更简的同色系造型。
++不引入 SVG 文件、不引入位图素材、不发任何网络请求。
++
++## 交互节奏
++1. 世界入口：一句邀请，两个出口（带照片 / 不带照片）
++2. 照片：选一张，可「这张好像不是小猫，换一张试试」
++3. 取名：可跳过，默认「小猫」
++4. 心情：四选一，决定治愈类型，不做识图
++5. 档案：用户猫 + 同类型原住民猫并排，治愈句，海报，猫咪墙，关注引导
++6. 猫咪墙：只在用户点保存后写入本机，最多 12 只
++
++## 点击热区
++所有主次按钮最小高度 `3.75rem`。工程 `html { font-size: 4vw }`，375pt 宽设备上约 56px，需真机复核。
++
++## 文案口吻
++短句，治愈，不承诺疗效，不写假数据，不写「实时」「已有 X 万人」。
++结果页关注引导固定一句：每天一只治愈小猫，关注远方柴柴，明天还有新的。
+diff --git a/CHECKLIST.md b/CHECKLIST.md
+new file mode 100644
+--- /dev/null
++++ b/CHECKLIST.md
+@@ -0,0 +1,46 @@
++# 上线前自查清单
++
++## 代码层（已在补丁内满足）
++- [x] 工程内新增代码无 http:// 或 https:// 链接
++- [x] 无 fetch / XHR / WebSocket / 外部图片
++- [x] 无付费墙、内购、打赏引导
++- [x] 照片仅本机读取用于展示与绘制海报，不写入任何服务器
++- [x] 猫咪墙只在点击「保存到我的猫咪墙」时写本机存储，上限 12
++- [x] 非猫照片提示为「这张好像不是小猫，换一张试试」，不报错不卡死
++- [x] 类型由用户选择的心情决定，页面无任何「AI 识别」表述
++- [x] 无照片模式保留用户填写的名字，并让用户从 4 只原住民猫里选
++- [x] 卡面只有标题 + 开始按钮，心情选择只在落地页
++- [x] 按钮最小高度 3.75rem（约 56px）
++
++## 需在真机 / 预览逐项实测（补丁未代替）
++- [ ] 相册选图成功、取消、拒绝授权三种路径都不卡死
++- [ ] 取名跳过后显示为「小猫」
++- [ ] 四种心情分别出对应类型、代表猫与治愈句
++- [ ] 海报 1080x1920 导出成功并存入相册，文字不溢出、不压到照片
++- [ ] 无照片模式海报用原住民猫绘制且正常
++- [ ] 猫咪墙保存、重进页面仍在、满 12 只后丢最早一只
++- [ ] 「再选一次心情」「换一只猫」「看猫咪墙」三个入口都能回流
++- [ ] 卡面在信息流里字号与留白正常，无截断
++- [ ] `interest-card-cli verify --full --json` 通过
++
++## 招募提交
++- [ ] 12 月 18 日 23:59 前发布并填写作品提交问卷
++- [ ] 结果页收藏 / 分享 / 关注引导各出现一次，不做强制弹窗

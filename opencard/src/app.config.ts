@@ -2,11 +2,11 @@
 
 export default defineAppConfig({
   renderType: 'lynx',
-  pages: ['pages/index/index'],
+  pages: ['pages/card/index'],
   window: {
     backgroundTextStyle: 'light',
     navigationBarBackgroundColor: '#ffffff',
-    navigationBarTitleText: '首页',
+    navigationBarTitleText: '把你家小猫，放进治愈世界',
     navigationBarTextStyle: 'black',
   },
   compileType: 'card',

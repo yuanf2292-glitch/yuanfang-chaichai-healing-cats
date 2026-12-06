@@ -1,0 +1,103 @@
+/* 四只原住民猫：纯 View + CSS 造型，无外部图片、无 SVG、无网络请求 */
+.cat {
+  position: relative;
+  width: 6.5rem;
+  height: 6.5rem;
+  flex-shrink: 0;
+}
+
+.cat-sm { transform: scale(0.62); }
+.cat-md { transform: scale(1); }
+.cat-lg { transform: scale(1.35); }
+
+.cat-head {
+  position: absolute;
+  left: 0.9rem;
+  top: 1.1rem;
+  width: 4.7rem;
+  height: 4.1rem;
+  border-radius: 48% 48% 45% 45%;
+  overflow: hidden;
+}
+
+.cat-ear {
+  position: absolute;
+  top: 0.35rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 46% 8% 46% 46%;
+}
+
+.cat-ear-l { left: 1.1rem; transform: rotate(-16deg); }
+.cat-ear-r { right: 1.1rem; transform: rotate(74deg); }
+
+.cat-stripe {
+  position: absolute;
+  width: 1.5rem;
+  height: 0.28rem;
+  border-radius: 0.2rem;
+  opacity: 0.75;
+}
+
+.cat-stripe-1 { left: 1.6rem; top: 0.45rem; }
+.cat-stripe-2 { left: 1.9rem; top: 1rem; width: 0.9rem; }
+
+.cat-eye {
+  position: absolute;
+  top: 2rem;
+  width: 0.42rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.cat-eye-l { left: 1.3rem; }
+.cat-eye-r { right: 1.3rem; }
+
+.cat-nose {
+  position: absolute;
+  left: 2.1rem;
+  top: 2.6rem;
+  width: 0.5rem;
+  height: 0.36rem;
+  border-radius: 50% 50% 60% 60%;
+}
+
+.cat-blush {
+  position: absolute;
+  top: 2.5rem;
+  width: 0.75rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+.cat-blush-l { left: 0.5rem; }
+.cat-blush-r { right: 0.5rem; }
+
+.cat-body {
+  position: absolute;
+  left: 1.45rem;
+  top: 4.5rem;
+  width: 3.6rem;
+  height: 2rem;
+  border-radius: 50% 50% 38% 38%;
+}
+
+.cat-tail {
+  position: absolute;
+  right: 0.5rem;
+  top: 4.9rem;
+  width: 1.9rem;
+  height: 0.62rem;
+  border-radius: 0.4rem;
+  transform: rotate(-12deg);
+}
+
+.cat-breathe {
+  animation: cat-breathe 4.2s ease-in-out infinite;
+}
+
+@keyframes cat-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.16rem); }
+}

@@ -3,10 +3,12 @@
  * 流程：世界入口 → 照片 → 取名 → 心情 → （无照片时选原住民）→ 治愈档案 → 海报 / 猫咪墙
  * 隐私：照片只在本次体验里读取，不上传、不收集；猫咪墙只在用户点保存时写本机存储。
  */
-import { View, Text, Image, Input, Canvas } from '@tarojs/components'
+import { View, Text, Image, Canvas } from '@tarojs/components'
 import Taro, { useLoad } from '@tarojs/taro'
+import { Input } from '@open-dy/vibecoding-sdk-taro/ui/input'
 import { useCallback, useMemo, useState } from 'react'
 import { CatFigure } from '@/components/cat-figure'
+import { CustomNavSpace } from '@/components/custom-nav-space'
 import {
   BRAND,
   HEALING_TYPES,
@@ -122,7 +124,8 @@ export default function Healing() {
   const palette = type ? type.palette : { base: '#fbf3e6', deep: '#f0c98a', ink: BRAND.ink, soft: '#fdf8ee', chip: '#f6e3c1' }
 
   return (
-    <View className="healing-page healing-paper flex flex-col px-6 pb-10 pt-16">
+    <View className="healing-page healing-paper flex flex-col px-6 pb-10">
+      <CustomNavSpace />
       {stage === 'gate' ? (
         <View className="healing-enter flex flex-1 flex-col items-center justify-center text-center">
           <CatFigure mood="warm" size="lg" breathe />
@@ -208,7 +211,7 @@ export default function Healing() {
               value={rawName}
               maxlength={12}
               placeholder="输入小猫的名字"
-              onInput={(e) => setRawName(String(e.detail.value || ''))}
+              onInput={(e: { detail?: { value?: string } }) => setRawName(String(e?.detail?.value ?? ''))}
             />
           </View>
           <View

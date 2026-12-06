@@ -1,25 +1,35 @@
 /**
  * CardData 类型定义（SSOT）。
- * 扩展业务时改本文件（视频列表项等也写在这里），并同步 server/src/card-data/card-data.types.ts 与 buildCardData() 返回值。
+ * 扩展业务时改本文件（场景列表等也写在这里），并同步 server/src/card-data/card-data.types.ts 与 buildCardData() 返回值。
  * `@/services/card-data` 会 re-export 本文件全部类型；业务类型写在这里即可从服务层导入。
  */
 
+export interface HealingSceneCardPayload {
+  id: string;
+  name: string;
+  tagline: string;
+  image: string;
+  imagePosition: string;
+  sampleRole: string;
+  sampleScore: number;
+  accent: string;
+}
+
+export interface HomeViewPayload {
+  sampleLabel: string;
+  scoreLabel: string;
+  scenes: HealingSceneCardPayload[];
+}
+
 export interface InitialViewPayload {
-  title: string;
-  subtitle: string;
-  highlight: string;
+  title?: string;
+  subtitle?: string;
+  highlight?: string;
 }
 
-export interface ExpandedViewPayload {
-  title: string;
-  body: string;
-  tags: string[];
-}
-
-/** 模板示例 views；扩展业务时在此增减 view 定义（view 名如 expanded 仅为示例，非固定） */
 export interface CardDataViews {
-  initial: InitialViewPayload;
-  expanded: ExpandedViewPayload;
+  home: HomeViewPayload;
+  initial?: InitialViewPayload;
 }
 
 export interface CardData {
@@ -27,7 +37,7 @@ export interface CardData {
   displayMode: string;
   views: CardDataViews;
   userState?: {
-    hasExpanded?: boolean;
+    preferredSceneId?: string;
   };
   meta?: {
     source?: string;

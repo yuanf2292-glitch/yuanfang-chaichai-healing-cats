@@ -1,44 +1,40 @@
 import { HttpException, Injectable } from '@nestjs/common';
+import { HealingCatService } from '../healing-cat/healing-cat.service';
+import { HEALING_SCENES, toPublicScene } from '../healing-cat/healing-scenes.config';
 import type { CardData } from './card-data.types';
-
-const DEFAULT_CARD_DATA: CardData = {
-  contractVersion: '1.0.0',
-  displayMode: 'initial',
-  views: {
-    initial: {
-      title: '从一件小事开始',
-      subtitle: 'FOR YOU / TODAY',
-      highlight: '选一件此刻最想完成的小事，把注意力留给真正重要的内容。',
-    },
-    expanded: {
-      title: '今日建议',
-      body: '把计划收敛成一个动作，再给自己十分钟不被打扰的时间。',
-      tags: ['兴趣卡', 'CardDataModel', '可替换内容'],
-    },
-  },
-  userState: {
-    hasExpanded: false,
-  },
-  meta: {
-    source: 'default',
-  },
-};
 
 @Injectable()
 export class CardDataService {
+  constructor(private readonly healingCatService: HealingCatService) {}
+
   /**
    * 组装 CardData payload。该接口必须保持轻量且耗时可界定。
-   * 较重或需要同步等待的逻辑应移到异步任务或独立接口，避免超时影响 Feed 分发。
-   * 返回值须符合 opencard/card-data/types.ts；DEFAULT_CARD_DATA 仅用于静态配置或明确标注的 demo。
-   * 接入数据库后返回真实查询结果，初始化未完成/失败时透传异常，不回退为默认卡片。
+   * 场景配置为静态业务数据，场景偏好为内存查询，均无重查询。
+   * 返回值须符合 opencard/card-data/types.ts。
    */
-  async buildCardData(_openId?: string, _delegateToken?: string): Promise<CardData> {
-    return DEFAULT_CARD_DATA;
+  async buildCardData(openId?: string): Promise<CardData> {
+    const preferredSceneId = this.healingCatService.getPreferredSceneId(openId);
+    const payload: CardData = {
+      contractVersion: '1.0.0',
+      displayMode: 'home',
+      views: {
+        home: {
+          sampleLabel: '示例档案',
+          scoreLabel: '治愈指数',
+          scenes: HEALING_SCENES.map(toPublicScene),
+        },
+      },
+      userState: preferredSceneId ? { preferredSceneId } : undefined,
+      meta: {
+        source: 'healing-cat',
+      },
+    };
+    return payload;
   }
 
   async buildDyCardResponse(openId?: string, delegateToken?: string): Promise<{ success: boolean; data: string }> {
     try {
-      const payload = await this.buildCardData(openId, delegateToken);
+      const payload = await this.buildCardData(openId);
       return {
         success: true,
         data: JSON.stringify(payload),

@@ -1,0 +1,25 @@
+{
+  "AppID": "tt201a56a7be6ade5401",
+  "CardAppID": "tt000476b99e74fe4822",
+  "PlanName": "治愈小猫 - 小猫治愈档案投放计划",
+  "TemplateType": 5,
+  "TemplateStyleType": 6,
+  "DataFetchMode": "dynamic",
+  "CardBackgroundUrl": "https://lf-aihub.douyinpic.com/obj/developer/card_7715877476278356790_ext/imagex-q75/aec2a4b06622.png",
+  "PrimaryColor": "#8b470e",
+  "BgMusicUrl": "https://lf-aihub.douyinvod.com/obj/developer/card_7715877476278356790_ext/5181c2e51ce7.mp3",
+  "BgmConfig": {
+    "auto_play": true,
+    "landing_behavior": "pause",
+    "bgm_ducking_volume": 0.2
+  },
+  "Button": "去治愈世界",
+  "RecommendReasonPrefix": "生成",
+  "RecommendReasonSuffix": "小猫治愈档案",
+  "ContentInfoList": [
+    {
+      "PageIndex": "",
+      "PageURL": "https://m.zjbyte.net/share/douyin/?token=QkZGRTJFRThGQzYwNzZqdmF6bnJp&share_channel=copy"
+    }
+  ]
+}

@@ -2,21 +2,32 @@
  * 与 opencard/card-data/types.ts 保持同步（server 独立部署时随 CardDataModule 一起发布）。
  */
 
-export interface InitialViewPayload {
-  title: string;
-  subtitle: string;
-  highlight: string;
+export interface HealingSceneCardPayload {
+  id: string;
+  name: string;
+  tagline: string;
+  image: string;
+  imagePosition: string;
+  sampleRole: string;
+  sampleScore: number;
+  accent: string;
 }
 
-export interface ExpandedViewPayload {
-  title: string;
-  body: string;
-  tags: string[];
+export interface HomeViewPayload {
+  sampleLabel: string;
+  scoreLabel: string;
+  scenes: HealingSceneCardPayload[];
+}
+
+export interface InitialViewPayload {
+  title?: string;
+  subtitle?: string;
+  highlight?: string;
 }
 
 export interface CardDataViews {
-  initial: InitialViewPayload;
-  expanded: ExpandedViewPayload;
+  home: HomeViewPayload;
+  initial?: InitialViewPayload;
 }
 
 export interface CardData {
@@ -24,7 +35,7 @@ export interface CardData {
   displayMode: string;
   views: CardDataViews;
   userState?: {
-    hasExpanded?: boolean;
+    preferredSceneId?: string;
   };
   meta?: {
     source?: string;

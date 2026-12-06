@@ -1,110 +1,346 @@
-/* 卡面：暖纸底 + 奶油 + 柔金。只用 Lynx 稳定支持的 flex / 实色 / 圆角 */
+/*
+ * 信息流卡面：雨夜、亮着灯的小屋和门前小猫。
+ * Lynx 卡面仅使用基础定位、实色、圆角与简单动画。
+ */
 .face-root {
-  box-sizing: border-box;
+  position: relative;
   display: flex;
-  flex-direction: column;
   width: 100%;
   height: 100%;
+  box-sizing: border-box;
+  flex-direction: column;
+  overflow: hidden;
   padding: 3.4vh 5vw;
-  background-color: #fbf3e6;
   border-radius: 12px;
+  background-color: #243040;
+}
+
+.face-night {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
 }
 
-.face-kicker {
-  color: #8c7a63;
-  font-size: 0.75rem;
-  line-height: 1.1rem;
+.face-moon {
+  position: absolute;
+  right: 8vw;
+  top: 3.2vh;
+  width: 2.8rem;
+  height: 2.8rem;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: #f1d89b;
 }
 
-.face-title {
-  margin-top: 0.5rem;
-  color: #4a3b2a;
-  font-size: 1.35rem;
-  font-weight: 700;
-  line-height: 1.8rem;
+.face-moon-cutout {
+  position: absolute;
+  left: 0.85rem;
+  top: -0.25rem;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 50%;
+  background-color: #243040;
 }
 
-.face-sub {
-  margin-top: 0.4rem;
-  color: #8c7a63;
-  font-size: 0.8rem;
-  line-height: 1.2rem;
+.face-star {
+  position: absolute;
+  width: 0.18rem;
+  height: 0.18rem;
+  border-radius: 50%;
+  background-color: #fff0bd;
 }
 
-.face-cats {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-end;
-  justify-content: center;
-  flex-grow: 1;
-  flex-shrink: 1;
-  min-height: 0;
-  margin-top: 1rem;
+.face-star-one {
+  left: 12vw;
+  top: 6vh;
+}
+
+.face-star-two {
+  left: 42vw;
+  top: 3.8vh;
+}
+
+.face-star-three {
+  right: 28vw;
+  top: 10vh;
+}
+
+.face-rain {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.48;
+}
+
+.face-rain-line {
+  position: absolute;
+  top: -18%;
+  width: 0.08rem;
+  height: 3.6rem;
+  border-radius: 999px;
+  background-color: #aec1cf;
+  transform: rotate(16deg);
+  animation: face-rain-fall 3.4s linear infinite;
+}
+
+.face-rain-line-one {
+  left: 8%;
+  animation-delay: -0.8s;
+}
+
+.face-rain-line-two {
+  left: 27%;
+  animation-delay: -2.1s;
+}
+
+.face-rain-line-three {
+  left: 49%;
+  animation-delay: -1.4s;
+}
+
+.face-rain-line-four {
+  left: 72%;
+  animation-delay: -2.8s;
+}
+
+.face-rain-line-five {
+  left: 91%;
+  animation-delay: -0.3s;
+}
+
+.face-house {
+  position: absolute;
+  right: 3vw;
+  bottom: 9.4vh;
+  width: 14.5rem;
+  height: 10.2rem;
+}
+
+.face-roof {
+  position: absolute;
+  left: 0.8rem;
+  top: 0;
+  width: 12.9rem;
+  height: 4rem;
+  border-radius: 1.8rem 1.8rem 0.45rem 0.45rem;
+  background-color: #6d4b38;
+  transform: rotate(-3deg);
+}
+
+.face-wall {
+  position: absolute;
+  left: 1.7rem;
+  top: 2.55rem;
+  width: 11.3rem;
+  height: 7.7rem;
+  border-radius: 0.45rem 0.45rem 0 0;
+  background-color: #d5ae79;
+}
+
+.face-window {
+  position: absolute;
+  left: 1.05rem;
+  top: 1.15rem;
+  width: 3.7rem;
+  height: 3.4rem;
+  overflow: hidden;
+  border: 0.3rem solid #684833;
+  border-radius: 0.25rem;
+  background-color: #f1cf82;
+}
+
+.face-window-bar {
+  position: absolute;
+  background-color: #684833;
+}
+
+.face-window-bar-v {
+  left: 47%;
+  top: 0;
+  width: 0.22rem;
+  height: 100%;
+}
+
+.face-window-bar-h {
+  left: 0;
+  top: 46%;
+  width: 100%;
+  height: 0.22rem;
+}
+
+.face-door {
+  position: absolute;
+  right: 1rem;
+  bottom: 0;
+  width: 3.7rem;
+  height: 5.8rem;
+  background-color: #765039;
+}
+
+.face-door-glow {
+  position: absolute;
+  left: -0.55rem;
+  top: 0;
+  width: 0.6rem;
+  height: 100%;
+  background-color: #f5d79a;
+}
+
+.face-door-knob {
+  position: absolute;
+  left: 0.55rem;
+  top: 2.7rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background-color: #d8b15f;
 }
 
 .face-cat {
-  position: relative;
-  width: 3.1rem;
-  height: 3.1rem;
-  margin: 0 0.3rem;
+  position: absolute;
+  left: 8vw;
+  bottom: 10.2vh;
+  width: 7.2rem;
+  height: 6.2rem;
+  animation: face-cat-breathe 4s ease-in-out infinite;
 }
 
-.face-cat-head {
+.face-cat-tail {
   position: absolute;
-  left: 0.3rem;
-  top: 0.6rem;
-  width: 2.5rem;
-  height: 2.2rem;
-  border-radius: 46%;
+  right: 0;
+  bottom: 0.55rem;
+  width: 3rem;
+  height: 0.78rem;
+  border-radius: 999px;
+  background-color: #d8bc91;
+  transform: rotate(-12deg);
+}
+
+.face-cat-body {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 0.35rem;
+  width: 4.7rem;
+  height: 3.25rem;
+  border-radius: 52% 48% 42% 42%;
+  background-color: #f4e5cb;
 }
 
 .face-cat-ear {
   position: absolute;
-  top: 0.2rem;
-  width: 0.85rem;
-  height: 0.85rem;
-  border-radius: 46% 8% 46% 46%;
+  top: 0.4rem;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 65% 12% 54% 40%;
+  background-color: #f4e5cb;
 }
 
-.face-cat-ear-l { left: 0.45rem; }
-.face-cat-ear-r { right: 0.45rem; }
+.face-cat-ear-left {
+  left: 1.35rem;
+  transform: rotate(-23deg);
+}
+
+.face-cat-ear-right {
+  right: 1.35rem;
+  transform: rotate(113deg);
+}
+
+.face-cat-head {
+  position: absolute;
+  left: 1.35rem;
+  top: 1rem;
+  width: 4.5rem;
+  height: 3.75rem;
+  overflow: hidden;
+  border-radius: 48% 48% 46% 46%;
+  background-color: #f4e5cb;
+}
 
 .face-cat-eye {
   position: absolute;
-  top: 1.45rem;
-  width: 0.22rem;
-  height: 0.26rem;
+  top: 1.55rem;
+  width: 0.42rem;
+  height: 0.58rem;
   border-radius: 50%;
   background-color: #4a3b2a;
 }
 
-.face-cat-eye-l { left: 1rem; }
-.face-cat-eye-r { right: 1rem; }
+.face-cat-eye-left {
+  left: 1.05rem;
+}
 
-.face-cat-name {
+.face-cat-eye-right {
+  right: 1.05rem;
+}
+
+.face-cat-nose {
   position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 3.1rem;
-  color: #8c7a63;
-  font-size: 0.62rem;
-  text-align: center;
+  left: 2rem;
+  top: 2.25rem;
+  width: 0.5rem;
+  height: 0.35rem;
+  border-radius: 48% 48% 65% 65%;
+  background-color: #d78e82;
+}
+
+.face-cat-drop {
+  position: absolute;
+  width: 0.16rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background-color: #9bbbd0;
+  transform: rotate(12deg);
+}
+
+.face-cat-drop-one {
+  left: 1rem;
+  top: 2.25rem;
+}
+
+.face-cat-drop-two {
+  right: 0.85rem;
+  top: 3.45rem;
+}
+
+.face-content {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  width: 72%;
+  flex-direction: column;
+}
+
+.face-title {
+  color: #fff8e9;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.95rem;
 }
 
 .face-cta {
-  box-sizing: border-box;
+  position: absolute;
+  z-index: 5;
+  left: 5vw;
+  right: 5vw;
+  bottom: 3.4vh;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
   min-height: 3.5rem;
   height: 3.5rem;
-  margin-top: 1rem;
-  background-color: #d9a441;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
   border-radius: 999px;
-  flex-grow: 0;
-  flex-shrink: 0;
+  background-color: #d9a441;
+}
+
+.face-cta-pressed {
+  background-color: #bd8730;
+  transform: scale(0.98);
 }
 
 .face-cta-text {
@@ -114,9 +350,23 @@
   line-height: 1.4rem;
 }
 
-.face-note {
-  margin-top: 0.55rem;
-  color: #a1907a;
-  font-size: 0.62rem;
-  text-align: center;
+@keyframes face-rain-fall {
+  from {
+    transform: translateY(-2rem) rotate(16deg);
+  }
+
+  to {
+    transform: translateY(30rem) rotate(16deg);
+  }
+}
+
+@keyframes face-cat-breathe {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-0.12rem);
+  }
 }

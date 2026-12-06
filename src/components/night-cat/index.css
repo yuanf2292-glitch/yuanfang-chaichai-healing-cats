@@ -1,0 +1,386 @@
+/** 十二只夜访猫共用的 CSS 绘本造型。
+ * 颜色由数据层传入，结构、姿态和动作在这里保持统一。 */
+.night-cat {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.night-cat-art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 72%;
+}
+
+.night-cat-xs {
+  width: 3.5rem;
+  height: 2.8rem;
+  --cat-scale: 0.35;
+}
+
+.night-cat-xs .night-cat-art {
+  transform: scale(0.35);
+}
+
+.night-cat-sm {
+  width: 5rem;
+  height: 4rem;
+  --cat-scale: 0.5;
+}
+
+.night-cat-sm .night-cat-art {
+  transform: scale(0.5);
+}
+
+.night-cat-md {
+  width: 7rem;
+  height: 5.6rem;
+  --cat-scale: 0.7;
+}
+
+.night-cat-md .night-cat-art {
+  transform: scale(0.7);
+}
+
+.night-cat-lg {
+  width: 10rem;
+  height: 8rem;
+  --cat-scale: 1;
+}
+
+.night-cat-lg .night-cat-art {
+  transform: scale(1);
+}
+
+.night-cat-body {
+  position: absolute;
+  left: 1.7rem;
+  top: 2.7rem;
+  width: 3.4rem;
+  height: 2.5rem;
+  border-radius: 48% 48% 42% 42%;
+}
+
+.night-cat-chest {
+  position: absolute;
+  left: 1.15rem;
+  top: 0.55rem;
+  width: 1.1rem;
+  height: 1.25rem;
+  border-radius: 50%;
+}
+
+.night-cat-paw {
+  position: absolute;
+  top: 4.85rem;
+  width: 0.85rem;
+  height: 0.45rem;
+  border-radius: 999px;
+}
+
+.night-cat-paw-left {
+  left: 2.15rem;
+}
+
+.night-cat-paw-right {
+  left: 3.55rem;
+}
+
+.night-cat-tail {
+  position: absolute;
+  left: 0.75rem;
+  top: 3.1rem;
+  width: 0.75rem;
+  height: 2.3rem;
+  border-radius: 999px;
+  transform-origin: 50% 90%;
+  animation: night-cat-tail 3s ease-in-out infinite;
+}
+
+.night-cat-tail-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 999px;
+}
+
+.night-cat-ear {
+  position: absolute;
+  top: 0.35rem;
+  width: 0.95rem;
+  height: 1rem;
+  border-radius: 0.85rem 0.2rem 0.35rem 0.35rem;
+  z-index: 3;
+}
+
+.night-cat-ear-left {
+  left: 2rem;
+  transform: rotate(-12deg);
+}
+
+.night-cat-ear-right {
+  right: 2rem;
+  transform: rotate(12deg);
+}
+
+.night-cat-ear-inner {
+  position: absolute;
+  left: 0.28rem;
+  top: 0.3rem;
+  width: 0.4rem;
+  height: 0.45rem;
+  border-radius: 999px;
+}
+
+.night-cat-head {
+  position: absolute;
+  left: 1.8rem;
+  top: 0.9rem;
+  width: 2.6rem;
+  height: 2.3rem;
+  border-radius: 48% 48% 45% 45%;
+  z-index: 2;
+}
+
+.night-cat-mask {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 1.05rem;
+  border-radius: 48% 48% 0 0;
+}
+
+.night-cat-mask-cow {
+  left: -0.25rem;
+  width: 1.25rem;
+  height: 1.65rem;
+  border-radius: 48% 0 45% 40%;
+}
+
+.night-cat-mask-black {
+  height: 100%;
+  border-radius: 48% 48% 45% 45%;
+}
+
+.night-cat-stripes {
+  position: absolute;
+  left: 50%;
+  top: 0.12rem;
+  width: 0.9rem;
+  height: 0.55rem;
+  margin-left: -0.45rem;
+}
+
+.night-cat-stripe {
+  position: absolute;
+  top: 0;
+  width: 0.14rem;
+  height: 0.5rem;
+  border-radius: 999px;
+}
+
+.night-cat-stripe-one {
+  left: 0.08rem;
+}
+
+.night-cat-stripe-two {
+  left: 0.38rem;
+  height: 0.62rem;
+}
+
+.night-cat-stripe-three {
+  right: 0.08rem;
+}
+
+.night-cat-brow {
+  position: absolute;
+  top: 0.72rem;
+  width: 0.42rem;
+  height: 0.1rem;
+  border-radius: 999px;
+}
+
+.night-cat-brow-left {
+  left: 0.55rem;
+  transform: rotate(-8deg);
+}
+
+.night-cat-brow-right {
+  right: 0.55rem;
+  transform: rotate(8deg);
+}
+
+.night-cat-eye {
+  position: absolute;
+  top: 1.02rem;
+  width: 0.22rem;
+  height: 0.3rem;
+  border-radius: 50%;
+}
+
+.night-cat-eye-left {
+  left: 0.72rem;
+}
+
+.night-cat-eye-right {
+  right: 0.72rem;
+}
+
+.night-cat-blush {
+  position: absolute;
+  top: 1.42rem;
+  width: 0.42rem;
+  height: 0.2rem;
+  border-radius: 50%;
+  opacity: 0.75;
+}
+
+.night-cat-blush-left {
+  left: 0.38rem;
+}
+
+.night-cat-blush-right {
+  right: 0.38rem;
+}
+
+.night-cat-muzzle {
+  position: absolute;
+  top: 1.52rem;
+  width: 0.55rem;
+  height: 0.42rem;
+  border-radius: 50%;
+}
+
+.night-cat-muzzle-left {
+  left: 0.78rem;
+}
+
+.night-cat-muzzle-right {
+  right: 0.78rem;
+}
+
+.night-cat-nose {
+  position: absolute;
+  left: 50%;
+  top: 1.48rem;
+  width: 0.22rem;
+  height: 0.14rem;
+  margin-left: -0.11rem;
+  border-radius: 50%;
+}
+
+.night-cat-mouth {
+  position: absolute;
+  left: 50%;
+  top: 1.68rem;
+  width: 0.34rem;
+  height: 0.18rem;
+  margin-left: -0.17rem;
+  border-top: 0.04rem solid;
+  border-radius: 50%;
+}
+
+.night-cat-curl .night-cat-body {
+  left: 1.55rem;
+  top: 3.05rem;
+  width: 3.7rem;
+  height: 2.1rem;
+}
+
+.night-cat-curl .night-cat-head {
+  left: 2.75rem;
+  top: 2.45rem;
+}
+
+.night-cat-curl .night-cat-ear-left {
+  left: 0.35rem;
+}
+
+.night-cat-curl .night-cat-ear-right {
+  right: 0.35rem;
+}
+
+.night-cat-curl .night-cat-paw {
+  top: 4.8rem;
+}
+
+.night-cat-reach .night-cat-paw-right {
+  left: 4.15rem;
+  top: 4.35rem;
+  transform: rotate(-28deg);
+}
+
+.night-cat-sleep .night-cat-head {
+  top: 1.25rem;
+}
+
+.night-cat-sleep .night-cat-eye {
+  height: 0.06rem;
+  top: 1.18rem;
+}
+
+.night-cat-breathe .night-cat-art {
+  animation: night-cat-breathe 4.2s ease-in-out infinite;
+}
+
+.night-cat-wet .night-cat-ear-left {
+  transform: rotate(-14deg);
+}
+
+.night-cat-wet .night-cat-ear-right {
+  transform: rotate(14deg);
+}
+
+.night-cat-drop {
+  position: absolute;
+  width: 0.16rem;
+  height: 0.3rem;
+  border-radius: 999px;
+  background-color: #9db8c8;
+}
+
+.night-cat-drop-one {
+  left: 2.15rem;
+  top: 0.25rem;
+}
+
+.night-cat-drop-two {
+  right: 1.85rem;
+  top: 0.65rem;
+}
+
+.night-cat-drop-three {
+  left: 2.9rem;
+  top: 1.15rem;
+}
+
+@keyframes night-cat-breathe {
+  0% {
+    transform: scale(var(--cat-scale, 1));
+  }
+
+  50% {
+    transform: scale(calc(var(--cat-scale, 1) * 1.03));
+  }
+
+  100% {
+    transform: scale(var(--cat-scale, 1));
+  }
+}
+
+@keyframes night-cat-tail {
+  0% {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(5deg);
+  }
+
+  100% {
+    transform: rotate(-4deg);
+  }
+}

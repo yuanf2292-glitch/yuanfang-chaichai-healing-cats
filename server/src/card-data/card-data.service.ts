@@ -5,7 +5,7 @@ import type { CardData } from './card-data.types';
 export class CardDataService {
   /**
    * 组装 CardData payload。该接口必须保持轻量且耗时可界定。
-   * 治愈猫咪世界（心情四猫版）为纯本机玩法：档案、海报、猫咪墙全部在客户端完成，
+   * 远方小屋（今晚有猫敲门）为纯本机玩法：每晚的猫、房间布置、信物架全部在客户端完成，
    * 服务端只下发卡面初始文案。返回值须符合 opencard/card-data/types.ts。
    */
   async buildCardData(_openId?: string): Promise<CardData> {
@@ -19,13 +19,13 @@ export class CardDataService {
           scenes: [],
         },
         initial: {
-          title: '把你家小猫，放进治愈世界',
-          subtitle: '上传一张照片，30 秒领它的治愈档案和专属海报',
-          highlight: '远方柴柴 · 治愈猫咪世界',
+          title: '今晚有猫来敲门',
+          subtitle: '给它铺一张床、留一盏灯，今晚它就住在这里',
+          highlight: '远方柴柴 · 今晚有猫敲门',
         },
       },
       meta: {
-        source: 'healing-cats',
+        source: 'night-house',
       },
     };
     return payload;

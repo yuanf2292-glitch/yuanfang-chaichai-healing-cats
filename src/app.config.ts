@@ -1,12 +1,12 @@
 export default defineAppConfig({
   pages: [
-    'pages/healing/index',
+    'pages/night-house/index',
   ],
   window: {
     backgroundTextStyle: 'light',
     navigationStyle: 'custom',
     navigationBarBackgroundColor: '#fbf3e6',
-    navigationBarTitleText: '把你家小猫，放进治愈世界',
+    navigationBarTitleText: '今晚有猫敲门',
     navigationBarTextStyle: 'black',
   },
 })

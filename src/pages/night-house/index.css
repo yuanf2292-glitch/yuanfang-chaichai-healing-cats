@@ -1,0 +1,484 @@
+/* eslint-disable tailwind/no-arbitrary-font-size -- 页面手调样式的字号不在 Tailwind 标准档位里，逐项改档位会走样 */
+.night-house-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 4.75rem 1.25rem 2rem;
+  background-color: #fbf3e6;
+  color: #4a3b2a;
+}
+
+.night-house-paper {
+  background-image:
+    radial-gradient(rgba(74, 59, 42, 0.045) 1px, transparent 1px),
+    radial-gradient(rgba(74, 59, 42, 0.03) 1px, transparent 1px);
+  background-position: 0 0, 0.7rem 0.9rem;
+  background-size: 1.45rem 1.45rem, 2.15rem 2.15rem;
+}
+
+.night-house-shell {
+  display: flex;
+  min-height: 100vh;
+  box-sizing: border-box;
+  flex-direction: column;
+  padding: 4.75rem 1.25rem 2rem;
+}
+
+.night-house-stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  animation: night-house-enter 0.42s ease-out both;
+}
+
+.night-house-stage-center {
+  justify-content: center;
+}
+
+.night-house-eyebrow {
+  display: block;
+  color: #8c7a63;
+  font-size: 0.75rem;
+  line-height: 1.2rem;
+  letter-spacing: 0.08rem;
+}
+
+.night-house-title {
+  display: block;
+  margin-top: 0.45rem;
+  color: #4a3b2a;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 2.2rem;
+}
+
+.night-house-copy {
+  display: block;
+  margin-top: 0.75rem;
+  color: #8c7a63;
+  font-size: 0.92rem;
+  line-height: 1.55rem;
+}
+
+.night-house-copy-center {
+  text-align: center;
+}
+
+.night-house-scene {
+  margin-top: 1.35rem;
+}
+
+.night-house-button {
+  display: flex;
+  width: 100%;
+  min-height: 3.75rem;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.25rem;
+  border-radius: 999px;
+}
+
+.night-house-button-primary {
+  margin-top: 1.25rem;
+  background-color: #d9a441;
+  box-shadow: 0 0.65rem 1.4rem rgba(125, 88, 39, 0.18);
+}
+
+.night-house-button-secondary {
+  margin-top: 0.75rem;
+  background-color: #fffaf2;
+  box-shadow: inset 0 0 0 1px rgba(118, 85, 46, 0.08);
+}
+
+.night-house-button-ghost {
+  margin-top: 0.35rem;
+  background-color: transparent;
+}
+
+.night-house-button-text {
+  color: #fffdf8;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45rem;
+}
+
+.night-house-button-secondary .night-house-button-text,
+.night-house-button-ghost .night-house-button-text {
+  color: #735f48;
+  font-weight: 500;
+}
+
+.night-house-step {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.night-house-step-dot {
+  width: 1.8rem;
+  height: 0.22rem;
+  margin-right: 0.35rem;
+  border-radius: 999px;
+  background-color: #dfd0ba;
+}
+
+.night-house-step-dot-active {
+  background-color: #d9a441;
+}
+
+.night-house-question {
+  display: block;
+  margin-top: 1.1rem;
+  color: #4a3b2a;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.95rem;
+}
+
+.night-house-options {
+  display: flex;
+  margin-top: 1.25rem;
+  flex-direction: column;
+}
+
+.night-house-option {
+  display: flex;
+  min-height: 4.85rem;
+  box-sizing: border-box;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  padding: 0.85rem 1rem;
+  border-radius: 1.2rem;
+  background-color: #fffaf2;
+  box-shadow: 0 0.45rem 1.2rem rgba(101, 74, 43, 0.09);
+}
+
+.night-house-option:active {
+  background-color: #f6ead5;
+  transform: scale(0.99);
+}
+
+.night-house-option-mark {
+  display: flex;
+  width: 2.85rem;
+  height: 2.85rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #f1dfbd;
+  color: #765a38;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.night-house-option-body {
+  display: flex;
+  margin-left: 0.9rem;
+  flex-direction: column;
+}
+
+.night-house-option-title {
+  color: #4a3b2a;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45rem;
+}
+
+.night-house-option-description {
+  margin-top: 0.18rem;
+  color: #8c7a63;
+  font-size: 0.76rem;
+  line-height: 1.15rem;
+}
+
+.night-house-option-copy {
+  margin-top: 0.18rem;
+  color: #8c7a63;
+  font-size: 0.76rem;
+  line-height: 1.15rem;
+}
+
+.night-house-reaction {
+  display: flex;
+  min-height: 100vh;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3.5rem 1.25rem;
+  background-color: #202b39;
+}
+
+.night-house-reaction-scene {
+  opacity: 0.92;
+}
+
+.night-house-reaction-lines {
+  margin-top: 1.75rem;
+}
+
+.night-house-reaction-line {
+  display: block;
+  margin-top: 0.5rem;
+  color: #f8eddc;
+  font-size: 0.95rem;
+  line-height: 1.6rem;
+  opacity: 0;
+  animation: night-house-line-in 0.55s ease-out forwards;
+}
+
+.night-house-reaction-line-one {
+  animation-delay: 0.3s;
+}
+
+.night-house-reaction-line-two {
+  animation-delay: 1.1s;
+}
+
+.night-house-reaction-line-three {
+  animation-delay: 1.9s;
+}
+
+.night-house-reaction-next {
+  opacity: 0;
+  animation: night-house-line-in 0.5s ease-out 2.7s forwards;
+}
+
+.night-house-certificate {
+  padding: 1.2rem;
+  border-radius: 1.6rem;
+  background-color: #fffaf2;
+  box-shadow: 0 0.8rem 2rem rgba(93, 68, 40, 0.13);
+}
+
+.night-house-certificate-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.night-house-night-number {
+  color: #8c7a63;
+  font-size: 0.75rem;
+  line-height: 1.2rem;
+}
+
+.night-house-returning {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background-color: #f1dfbd;
+  color: #74572f;
+  font-size: 0.68rem;
+}
+
+.night-house-cat-name {
+  display: block;
+  margin-top: 1rem;
+  color: #4a3b2a;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.night-house-summary {
+  display: block;
+  margin-top: 0.55rem;
+  color: #8c7a63;
+  font-size: 0.78rem;
+  line-height: 1.3rem;
+  text-align: center;
+}
+
+.night-house-message {
+  display: block;
+  margin-top: 1.25rem;
+  color: #4a3b2a;
+  font-size: 1.08rem;
+  line-height: 1.75rem;
+  text-align: center;
+}
+
+.night-house-keepsake {
+  display: flex;
+  min-height: 3.75rem;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.1rem;
+  padding: 0 0.8rem;
+  border-radius: 1rem;
+  background-color: #f6ead5;
+}
+
+.night-house-keepsake-text {
+  color: #735f48;
+  font-size: 0.8rem;
+  line-height: 1.3rem;
+  text-align: center;
+}
+
+.night-house-guides {
+  margin-top: 1.15rem;
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  background-color: rgba(255, 250, 242, 0.72);
+}
+
+.night-house-guide {
+  display: block;
+  margin-top: 0.3rem;
+  margin-bottom: 0.3rem;
+  color: #8c7a63;
+  font-size: 0.72rem;
+  line-height: 1.2rem;
+}
+
+.night-house-grid {
+  display: flex;
+  margin-top: 1.2rem;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.night-house-grid-item {
+  display: flex;
+  width: 31%;
+  min-height: 7.1rem;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.65rem;
+  padding: 0.5rem 0.25rem;
+  flex-direction: column;
+  border-radius: 1rem;
+  background-color: #fffaf2;
+  box-shadow: 0 0.35rem 0.8rem rgba(95, 68, 39, 0.08);
+}
+
+.night-house-grid-item-empty {
+  background-color: rgba(255, 250, 242, 0.38);
+  box-shadow: inset 0 0 0 1px rgba(113, 86, 55, 0.12);
+}
+
+.night-house-grid-unlocked,
+.night-house-grid-locked {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.night-house-grid-name {
+  margin-top: 0.35rem;
+  color: #4a3b2a;
+  font-size: 0.72rem;
+}
+
+.night-house-grid-state {
+  margin-top: 0.12rem;
+  color: #8c7a63;
+  font-size: 0.62rem;
+  line-height: 0.9rem;
+}
+
+.night-house-grid-keepsake {
+  margin-top: 0.12rem;
+  color: #8c7a63;
+  font-size: 0.58rem;
+  line-height: 0.9rem;
+  text-align: center;
+}
+
+.night-house-grid-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.2rem;
+  padding: 1.5rem 1rem;
+  border-radius: 1rem;
+  background-color: #fffaf2;
+}
+
+.night-house-grid-empty-mark {
+  color: #b6a58f;
+  font-size: 1.4rem;
+  line-height: 2rem;
+}
+
+.night-house-offscreen {
+  position: fixed;
+  left: -200vw;
+  top: 0;
+  width: 270px;
+  height: 480px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.night-house-poster-canvas {
+  position: fixed;
+  left: -200vw;
+  top: 0;
+  width: 270px;
+  height: 480px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 360px) {
+  .night-house-shell {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .night-house-title {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  .night-house-option {
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  .night-house-option-body {
+    margin-left: 0.7rem;
+  }
+
+  .night-house-option-description {
+    font-size: 0.7rem;
+  }
+
+  .night-house-option-copy {
+    font-size: 0.7rem;
+  }
+
+  .night-house-grid-item {
+    min-height: 6.6rem;
+  }
+}
+
+@keyframes night-house-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.65rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes night-house-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

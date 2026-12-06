@@ -1,7 +1,6 @@
 export default defineAppConfig({
   pages: [
     'pages/healing/index',
-    'pages/index/index'
   ],
   window: {
     backgroundTextStyle: 'light',

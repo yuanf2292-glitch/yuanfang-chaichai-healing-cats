@@ -1,19 +1,14 @@
 import { HttpException, Injectable } from '@nestjs/common';
-import { HealingCatService } from '../healing-cat/healing-cat.service';
-import { HEALING_SCENES, toPublicScene } from '../healing-cat/healing-scenes.config';
 import type { CardData } from './card-data.types';
 
 @Injectable()
 export class CardDataService {
-  constructor(private readonly healingCatService: HealingCatService) {}
-
   /**
    * 组装 CardData payload。该接口必须保持轻量且耗时可界定。
-   * 场景配置为静态业务数据，场景偏好为内存查询，均无重查询。
-   * 返回值须符合 opencard/card-data/types.ts。
+   * 治愈猫咪世界（心情四猫版）为纯本机玩法：档案、海报、猫咪墙全部在客户端完成，
+   * 服务端只下发卡面初始文案。返回值须符合 opencard/card-data/types.ts。
    */
-  async buildCardData(openId?: string): Promise<CardData> {
-    const preferredSceneId = this.healingCatService.getPreferredSceneId(openId);
+  async buildCardData(_openId?: string): Promise<CardData> {
     const payload: CardData = {
       contractVersion: '1.0.0',
       displayMode: 'home',
@@ -21,20 +16,24 @@ export class CardDataService {
         home: {
           sampleLabel: '示例档案',
           scoreLabel: '治愈指数',
-          scenes: HEALING_SCENES.map(toPublicScene),
+          scenes: [],
+        },
+        initial: {
+          title: '把你家小猫，放进治愈世界',
+          subtitle: '上传一张照片，30 秒领它的治愈档案和专属海报',
+          highlight: '远方柴柴 · 治愈猫咪世界',
         },
       },
-      userState: preferredSceneId ? { preferredSceneId } : undefined,
       meta: {
-        source: 'healing-cat',
+        source: 'healing-cats',
       },
     };
     return payload;
   }
 
-  async buildDyCardResponse(openId?: string, delegateToken?: string): Promise<{ success: boolean; data: string }> {
+  async buildDyCardResponse(_openId?: string, _delegateToken?: string): Promise<{ success: boolean; data: string }> {
     try {
-      const payload = await this.buildCardData(openId);
+      const payload = await this.buildCardData(_openId);
       return {
         success: true,
         data: JSON.stringify(payload),

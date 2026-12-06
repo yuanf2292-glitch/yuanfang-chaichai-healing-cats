@@ -1,0 +1,88 @@
+{
+  "schema": "lynx-consumer-bundle.v1",
+  "consumer": "ai-workshop",
+  "profileVersion": "1.1.0",
+  "source": {
+    "revision": "aca17085b79b03b8250e7036502a25e3b0aa1f28",
+    "state": "committed",
+    "profileSha256": "3701f9845290da71267030dc989982d20ddb1cf973f356a9a253a494858915a1"
+  },
+  "entry": "references/workshop-generation.md",
+  "requiredAdapters": [
+    "design",
+    "page-selection",
+    "build",
+    "verify",
+    "preview",
+    "delivery"
+  ],
+  "files": [
+    {
+      "path": "capability-rules.json",
+      "sha256": "9f8187056126abe426a426ae504a06df73b11df5d779dc0bcf49005605d57463"
+    },
+    {
+      "path": "references/api_diff.md",
+      "sha256": "e911ce7f1267e1a85bc562d0d9ab1ca92a7366bb3b41e7a17447cffe1352ca4a"
+    },
+    {
+      "path": "references/compatibility-model.md",
+      "sha256": "b7d17d47c9e6465434c59263570b2a1a2a92b43b7d652d49ae9ffa901e7134d3"
+    },
+    {
+      "path": "references/component_diff.md",
+      "sha256": "6b5c8f9d273c81f50c5a7e177235f8a2e3c6653f6406168ab13b646315b2d564"
+    },
+    {
+      "path": "references/css_diff.md",
+      "sha256": "88ac35f71332aa41e0ff7dac0f95dbdcf7d2d31bd3b09084a94cce2157357196"
+    },
+    {
+      "path": "references/css_support/layout.md",
+      "sha256": "a64535130dcae2e63ef6f5b2a3a59ea7512623c44e5b93a667c4b6c19b5733af"
+    },
+    {
+      "path": "references/css_support/properties.md",
+      "sha256": "e2701568b6d921a5efa3de5473e82b451c532c5d26f9a1d38eb85165fcefda5e"
+    },
+    {
+      "path": "references/css_support/selectors.md",
+      "sha256": "956bc5263ae8c3254f3d1676941e2b8ec16dc291032d97074b8180752cfc05ad"
+    },
+    {
+      "path": "references/framework_diff.md",
+      "sha256": "d97c547a5a50757708f14f643b33173eca027d50eef0618e229b9f0665fe81d7"
+    },
+    {
+      "path": "references/generation-constraints.md",
+      "sha256": "dcded9d358d3c47496559e643e4ff5aba5bebdaab746769999439f25925a2d86"
+    },
+    {
+      "path": "references/interaction_failure_diagnosis.md",
+      "sha256": "ae62195752e54426fe1c2f6f94f79065e0ad47b482bd150c61daf9395d369f59"
+    },
+    {
+      "path": "references/third_party_framework_diff.md",
+      "sha256": "d6be8f6ee3ab8eb602a6ef9bcf7b0e3971137824cedb5f10e50f275be3e842ca"
+    },
+    {
+      "path": "references/verification-evidence.md",
+      "sha256": "f57ef95b6a649ad31fc67abc430782751f3501efbb755eb5c1cddb703c25b0ba"
+    },
+    {
+      "path": "references/workshop-generation.md",
+      "sha256": "303e615a73977b809cb4c33367d46e39736e2f1698a02f320a54af352db63a16"
+    },
+    {
+      "path": "scripts/precheck_scan.mjs",
+      "sha256": "4647269a75782627baa69e5ecd78f7bc9c4db71607de8eb6328f37c9d42afabb"
+    }
+  ],
+  "coreSha256": "e7bdc676bf2f6cad673869ca8c132d02ce0f899dab141b64ad5cbb1d94b6f402",
+  "consumerCorrections": [
+    {
+      "ruleId": "d35d9ca4e0b45740c010",
+      "reason": "Classify min-content as a value of width, height and flex-basis, as specified by the adopted css_diff.md source."
+    }
+  ]
+}
